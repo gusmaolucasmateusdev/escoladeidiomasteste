@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Space — Wyoming School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aluno.css">
+<link rel="stylesheet" href="materials.css">
+<link rel="stylesheet" href="certificados.css">
+<link rel="stylesheet" href="assessments.css">
+</head>
+<body>
+<div id="gate" role="status" class="gate">Verificando seu acesso...</div>
+<div id="app" hidden>
+<aside class="sidebar">
+<a class="brand" href="index.html">WYOMING <span>SCHOOL</span><small>LEARNING SPACE</small></a>
+<p class="eyebrow">LEARNING</p>
+<nav aria-label="Área do aluno">
+<button data-view="home" class="active">Visão geral</button>
+<button data-view="journey">Minha jornada</button>
+<button data-view="review">Revisão diária</button>
+<button data-view="progress">Meu progresso</button>
+<button data-view="favorites">Favoritos</button>
+<button data-view="assessments">Minhas avaliações</button>
+<button data-view="certificates">Meus certificados</button>
+</nav>
+<p class="eyebrow">ACCOUNT</p>
+<nav><button data-view="account">Minha conta</button><a href="index.html#faq">Informações da escola</a></nav>
+<div class="sidebar-bottom"><strong id="student-name"></strong><small>Estudante</small><button id="logout">Sair da plataforma</button></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">ENGLISH FOR REAL LIFE.</span><h1 id="page-title">Visão geral</h1></div><span class="status">Matrícula ativa</span></header>
+<div class="content">
+<p id="notice" role="status" hidden></p>
+<section id="home" class="view"><span class="eyebrow">YOUR LEARNING SPACE</span><h2 id="welcome"></h2><p class="muted">Cada aula é um novo passo na sua jornada.</p><div id="next-lesson" class="hero"></div><div class="stats"><article><small>Níveis publicados</small><strong id="level-count">—</strong></article><article><small>Módulos publicados</small><strong id="module-count">—</strong></article><article><small>Aulas publicadas</small><strong id="lesson-count">—</strong></article></div><div id="learning-stats" class="stats learning-stats"></div><button class="primary" data-view="journey">Explorar minha jornada</button></section>
+<section id="journey" class="view" hidden><span class="eyebrow">YOUR LEARNING PATH</span><h2>Minha jornada</h2><p class="muted">Explore os conteúdos publicados do curso.</p><div id="catalog"></div></section>
+<section id="progress" class="view" hidden><h2>Meu progresso</h2><div id="progress-stats" class="stats"></div><div id="progress-list"></div></section>
+<section id="review" class="view" hidden><span class="eyebrow">DAILY REVIEW</span><h2>Practice makes progress.</h2><p class="muted">Reforce o que aprendeu.</p><div id="review-stats" class="stats"></div><div id="review-content"></div></section>
+<section id="favorites" class="view" hidden><span class="eyebrow">MY COLLECTION</span><h2>Meus favoritos</h2><div id="favorites-content"></div></section>
+<section id="assessments" class="view" hidden><div id="assessment-content"></div></section>
+<section id="certificates" class="view" hidden><span class="eyebrow">YOUR ACHIEVEMENTS</span><h2>Meus certificados</h2><p class="muted">Acompanhe suas conquistas na trilha de ingles.</p><div id="certificate-content" aria-live="polite"></div></section>
+<section id="account" class="view" hidden><h2>Minha conta</h2><article class="panel"><p><strong>Nome</strong></p><p id="account-name"></p><p><strong>E-mail</strong></p><p id="account-email"></p><p><strong>WhatsApp</strong></p><p id="account-phone"></p></article></section>
+<section id="lesson" class="view" hidden><button class="secondary" data-view="journey">Voltar à jornada</button><div id="bookmark-actions" class="bookmark-actions"></div><div id="lesson-content" aria-live="polite"></div><div id="lesson-materials" class="wm-student"></div></section>
+<footer>WYOMING SCHOOL — YOUR JOURNEY. YOUR PROGRESS.</footer>
+</div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="aula.js"></script>
+<script src="materials.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="certificate-pdf.js"></script>
+<script src="certificados.js"></script>
+<script src="assessments.js"></script>
+<script src="aluno.js"></script>
+</body></html>

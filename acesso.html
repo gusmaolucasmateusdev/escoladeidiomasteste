@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183d32">
+  <title>Acesse sua conta — Wyoming School</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="brand-name">WYOMING<span>SCHOOL</span></span>
+    </a>
+
+    <a href="index.html" class="auth-back">VOLTAR AO SITE ↗</a>
+  </header>
+
+  <main class="auth-main">
+
+    <section class="auth-intro">
+      <p class="eyebrow dark"><span></span> WYOMING LEARNING SPACE</p>
+
+      <h1>Seu próximo capítulo começa <em>aqui.</em></h1>
+
+      <p>
+        Crie sua conta e prepare-se para uma jornada completa
+        de aprendizado, do primeiro passo à fluência.
+      </p>
+
+      <div class="auth-price">
+        <span>ACESSO COMPLETO AO CURSO</span>
+        <strong>R$ 149<small>,00</small></strong>
+        <p>Pagamento único. Sem mensalidades.</p>
+      </div>
+
+      <div class="auth-benefits">
+        <span>04 níveis de inglês · A1 ao B2</span>
+        <span>190 aulas estruturadas</span>
+        <span>22 módulos de aprendizagem</span>
+        <span>Acesso à jornada completa</span>
+      </div>
+    </section>
+
+    <section class="auth-card">
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="cadastro">
+          Criar conta
+        </button>
+
+        <button type="button" class="auth-tab" data-mode="login">
+          Entrar
+        </button>
+      </div>
+
+      <!-- CADASTRO -->
+
+      <div id="signup-panel">
+        <div class="auth-card-heading">
+          <span>WELCOME TO WYOMING</span>
+          <h2>Comece sua jornada.</h2>
+          <p>Preencha seus dados para criar sua conta.</p>
+        </div>
+
+        <form id="signup-form">
+
+          <label for="signup-name">Nome completo</label>
+          <input
+            id="signup-name"
+            type="text"
+            placeholder="Como podemos chamar você?"
+            autocomplete="name"
+            required
+          >
+
+          <label for="signup-email">E-mail</label>
+          <input
+            id="signup-email"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="signup-phone">WhatsApp</label>
+          <input
+            id="signup-phone"
+            type="tel"
+            placeholder="(91) 99999-9999"
+            autocomplete="tel"
+            required
+          >
+
+          <label for="signup-password">Senha</label>
+          <input
+            id="signup-password"
+            type="password"
+            placeholder="Mínimo de 8 caracteres"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <label for="signup-confirm">Confirme sua senha</label>
+          <input
+            id="signup-confirm"
+            type="password"
+            placeholder="Digite sua senha novamente"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button class="auth-submit" type="submit">
+            Criar minha conta <span>↗</span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- LOGIN -->
+
+      <div id="login-panel" hidden>
+
+        <div class="auth-card-heading">
+          <span>WELCOME BACK</span>
+          <h2>Bom ter você de volta.</h2>
+          <p>Entre para continuar sua jornada.</p>
+        </div>
+
+        <form id="login-form">
+
+          <label for="login-email">E-mail</label>
+          <input
+            id="login-email"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="login-password">Senha</label>
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Sua senha"
+            autocomplete="current-password"
+            required
+          >
+
+          <div class="auth-recovery">
+            <a href="recuperar.html">
+              Esqueci minha senha
+            </a>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            Entrar na minha conta <span>↗</span>
+          </button>
+
+        </form>
+
+        <div class="auth-confirmation">
+          <p>Ainda não confirmou seu e-mail?</p>
+
+          <button
+            type="button"
+            id="resend-confirmation"
+            class="auth-text-button"
+          >
+            Reenviar e-mail de confirmação
+          </button>
+        </div>
+
+      </div>
+
+      <!-- MENSAGENS DO SISTEMA -->
+
+      <div
+        id="auth-message"
+        class="auth-message"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <div class="auth-card-footer">
+        <span>WYOMING SCHOOL</span>
+        <span>ENGLISH FOR REAL LIFE.</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="auth-footer">
+    <span>© <span id="year"></span> WYOMING SCHOOL</span>
+    <span>YOUR JOURNEY. YOUR PROGRESS.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

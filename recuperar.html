@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Recuperar senha | Wyoming School</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f3f0e6;
+      font-family: "DM Sans", Arial, sans-serif;
+      color: #183d32;
+    }
+
+    .recovery-card {
+      max-width: 440px;
+      margin: 80px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .recovery-card input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #c9c8b9;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .recovery-card button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background: #183d32;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .recovery-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="recovery-card">
+
+    <h1>Wyoming School</h1>
+
+    <section id="request-section">
+      <h2>Recuperar senha</h2>
+      <p>Informe seu e-mail cadastrado.</p>
+
+      <form id="request-form">
+        <input
+          type="email"
+          id="email"
+          placeholder="Seu e-mail"
+          required
+        >
+
+        <button type="submit">
+          Enviar link de recuperação
+        </button>
+      </form>
+    </section>
+
+    <section id="password-section" hidden>
+      <h2>Nova senha</h2>
+      <p>Escolha uma nova senha para sua conta.</p>
+
+      <form id="password-form">
+        <input
+          type="password"
+          id="new-password"
+          placeholder="Nova senha"
+          minlength="8"
+          required
+        >
+
+        <input
+          type="password"
+          id="confirm-password"
+          placeholder="Confirme sua nova senha"
+          minlength="8"
+          required
+        >
+
+        <button type="submit">
+          Salvar nova senha
+        </button>
+      </form>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <a href="acesso.html?modo=login">
+      Voltar para o login
+    </a>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    const db = window.wyomingSupabase;
+
+    const message = document.getElementById("message");
+    const requestSection = document.getElementById("request-section");
+    const passwordSection = document.getElementById("password-section");
+
+    let recoveryAuthorized = false;
+
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" && session) {
+        recoveryAuthorized = true;
+        requestSection.hidden = true;
+        passwordSection.hidden = false;
+        message.textContent = "";
+      }
+    });
+
+    const params = new URLSearchParams(
+      window.location.hash.substring(1)
+    );
+
+    if (params.has("error")) {
+      message.textContent =
+        "Link inválido ou expirado. Solicite um novo link.";
+    }
+
+    document.getElementById("request-form")
+      .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const email = document
+          .getElementById("email")
+          .value.trim();
+
+        const button = event.currentTarget
+          .querySelector("button");
+
+        button.disabled = true;
+        message.textContent = "Enviando...";
+
+        try {
+          const { error } = await db.auth.resetPasswordForEmail(
+            email,
+            {
+              redirectTo: new URL(
+                "recuperar.html",
+                window.location.href
+              ).href
+            }
+          );
+
+          if (error) throw error;
+
+          message.textContent =
+            "Se o e-mail estiver cadastrado, você receberá um link de recuperação.";
+
+        } catch (error) {
+          message.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+    document.getElementById("password-form")
+      .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (!recoveryAuthorized) {
+          message.textContent =
+            "Solicite um novo link de recuperação.";
+          return;
+        }
+
+        const password = document
+          .getElementById("new-password").value;
+
+        const confirm = document
+          .getElementById("confirm-password").value;
+
+        if (password.length < 8) {
+          message.textContent =
+            "A senha precisa ter pelo menos 8 caracteres.";
+          return;
+        }
+
+        if (password !== confirm) {
+          message.textContent = "As senhas não coincidem.";
+          return;
+        }
+
+        const button = event.currentTarget
+          .querySelector("button");
+
+        button.disabled = true;
+
+        try {
+          const { error } = await db.auth.updateUser({
+            password: password
+          });
+
+          if (error) throw error;
+
+          recoveryAuthorized = false;
+          passwordSection.hidden = true;
+
+          const { error: logoutError } =
+            await db.auth.signOut();
+
+          message.textContent = logoutError
+            ? "Senha alterada. Não foi possível encerrar a sessão."
+            : "Senha alterada com sucesso! Volte para o login.";
+
+        } catch (error) {
+          message.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+  </script>
+
+</body>
+</html>
